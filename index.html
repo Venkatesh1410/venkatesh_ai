@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Venkatesh Mishra · AI engineering · IIT Patna</title>
+<meta name="description" content="Venkatesh Mishra, B.Tech IIT Patna (2027). Model evaluation and computer vision: NeuroRoute locks the test cut before the score, SteelVision checks that a defect heatmap lands on the defect, and a specimen camera with AIIMS Patna.">
+<meta property="og:title" content="Venkatesh Mishra · AI engineering">
+<meta property="og:description" content="Three projects, with the test locked before the score, and the code.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#faf8f4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e5e6f'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' text-anchor='middle' fill='%23faf8f4'%3EVM%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="top" id="top-bar">
+  <div class="wrap top-inner">
+    <a class="name-mark" href="#intro">Venkatesh Mishra</a>
+    <nav class="top-nav" id="nav">
+      <a href="#summary">Summary</a>
+      <a href="#route">NeuroRoute</a>
+      <a href="#steel">SteelVision</a>
+      <a href="#tissue">Specimens</a>
+      <a href="#background">Background</a>
+      <a class="nav-cta" href="assets/Venkatesh_AI_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+
+<main>
+
+<section class="intro wrap" id="intro">
+  <p class="kicker">AI engineering · IIT Patna · Graduating 2027</p>
+  <h1>I call the model, lock the test, and keep a log so the same number comes back.</h1>
+  <p class="intro-sub">B.Tech in Mechanical Engineering at IIT Patna. The work is evaluation and computer vision: a router that scores eight ways to answer before it spends money, a steel-defect classifier that has to show its evidence, and a specimen camera built with AIIMS Patna.</p>
+  <div class="actions">
+    <a class="btn primary" href="assets/Venkatesh_AI_Resume.pdf" target="_blank" rel="noopener">Download résumé (PDF)</a>
+    <a class="btn" href="mailto:venkateshmishra1410@gmail.com">Email me</a>
+    <a class="btn" href="https://github.com/Venkatesh1410" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/venkatesh-mishra-399317288" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+
+  <div class="strip">
+    <figure class="zoom" data-caption="The NeuroRoute split, frozen before the score: 600 to fit, 300 to set thresholds, 500 held out.">
+      <img src="assets/img/route-split.svg" alt="Three piles of questions: 600, 300, and 500 held out">
+      <figcaption>Locked split, project 1</figcaption>
+    </figure>
+    <figure class="zoom" data-caption="SteelVision classifying a surface defect and showing where the model looked.">
+      <img src="assets/img/Predictions.png" alt="SteelVision prediction screen">
+      <figcaption>Steel defect screen, project 2</figcaption>
+    </figure>
+    <figure class="zoom" data-caption="The 35 cm imaging chamber, camera locked above the specimen tray.">
+      <img src="assets/img/chamber_front.jpg" alt="Imaging chamber with a camera on top">
+      <figcaption>The imaging chamber I built</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="summary" id="summary">
+  <div class="wrap">
+    <h2 class="section-title">In 30 seconds</h2>
+    <ol class="points">
+      <li>
+        <span class="pt-num">01</span>
+        <h3>Locked the test before looking at it</h3>
+        <p>NeuroRoute’s split was frozen first: <strong>600</strong> questions to fit the estimator, <strong>300</strong> to set the thresholds, <strong>500</strong> held out.</p>
+      </li>
+      <li>
+        <span class="pt-num">02</span>
+        <h3>Matched a heavy pipeline at a quarter of the cost</h3>
+        <p>On that held-out cut the router matched accuracy and spent about <strong>a quarter</strong> of the money. A live slice of 42 questions is reported separately, because it is small.</p>
+      </li>
+      <li>
+        <span class="pt-num">03</span>
+        <h3>Asked the picture to point at the defect</h3>
+        <p>SteelVision reached <strong>98.61%</strong> validation accuracy. Grad-CAM still has to light the defect, and an invalid image is rejected instead of forced into a class.</p>
+      </li>
+    </ol>
+    <p class="tools"><span>Works with</span> Python · PyTorch · OpenCV · FastAPI · SQLite · NVIDIA Jetson</p>
+  </div>
+</section>
+
+<article class="project" id="route">
+  <div class="wrap">
+    <p class="kicker">Project 1 · Model evaluation · Dec 2026</p>
+    <h2>Spend the expensive model only when the cheap one cannot answer</h2>
+    <p class="standfirst">Most questions do not need the biggest model. NeuroRoute scores eight ways to answer, adds one change at a time, and stops when the score clears a bar. If the evidence stays weak, it abstains.</p>
+
+    <dl class="facts">
+      <div><dt>Built by</dt><dd>Venkatesh Mishra</dd></div>
+      <div><dt>Test cut</dt><dd>600 to fit, 300 to set thresholds, 500 held out</dd></div>
+      <div><dt>Live slice</dt><dd>42 held-out questions, reported on its own</dd></div>
+      <div><dt>Tools</dt><dd>Python, FastAPI, OpenRouter, SQLite, faster-Whisper</dd></div>
+    </dl>
+
+    <div class="pair">
+      <figure class="zoom" data-caption="The three piles. The dark pile is the 500 questions that are not used until the end.">
+        <img src="assets/img/route-split.svg" alt="600 fit, 300 thresholds, 500 held out" loading="lazy">
+        <figcaption>The split, locked first</figcaption>
+      </figure>
+      <figure class="zoom" data-caption="On the 500 held-out questions, NeuroRoute matched the heavy pipeline’s accuracy at about a quarter of the cost.">
+        <img src="assets/img/route-cost.svg" alt="Cost bar: heavy pipeline at 100 percent, NeuroRoute at about 25 percent" loading="lazy">
+        <figcaption>Held-out cost</figcaption>
+      </figure>
+    </div>
+    <p class="note">Same accuracy on the held-out cut. The saving is the money, not a higher score.</p>
+
+    <section class="step">
+      <h3><span class="step-n">1</span>What the runner does</h3>
+      <div class="step-body">
+        <p>It calls models through the OpenRouter API, scores 8 paths, and adds one remedy at a time: BM25 retrieval, a whitelisted Python tool, a stronger model, or a Gemma 4 judge from another model family.</p>
+        <p>It stops when the score clears a threshold or after three steps, and abstains when the evidence is weak. A SQLite ledger stores each session so a run can be replayed.</p>
+      </div>
+    </section>
+
+    <section class="step">
+      <h3><span class="step-n">2</span>The split was locked before the score</h3>
+      <div class="step-body">
+        <p>The thresholds were chosen on the 300. The 500 were not used to fit anything. Looking at the test cut and then tuning would have made the number easier to move.</p>
+      </div>
+      <div class="compare">
+        <div class="cmp bad">
+          <p class="cmp-label">Tune on the test</p>
+          <p class="cmp-text">Fit the estimator and pick the thresholds on the same questions you will quote. The score can rise because the cut was seen.</p>
+          <p class="cmp-score"><b>Open</b> cut</p>
+        </div>
+        <div class="cmp good">
+          <p class="cmp-label">Locked cut (this run)</p>
+          <p class="cmp-text">600 to fit, 300 to set thresholds, 500 untouched until the report. The held-out run is the one in the résumé.</p>
+          <p class="cmp-score"><b>500</b> held out</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="step">
+      <h3><span class="step-n">3</span>One question, one change at a time</h3>
+      <ol class="flow">
+        <li><b>Score 8 paths</b><span>Price and latency included</span></li>
+        <li><b>Add one change</b><span>Retrieval, tool, model, or judge</span></li>
+        <li><b>Stop or abstain</b><span>A bar, or three steps, or weak evidence</span></li>
+        <li><b>Write the session</b><span>SQLite, so it can be replayed</span></li>
+      </ol>
+      <div class="step-body" style="margin-top:18px">
+        <p>Speech questions go through faster-Whisper when that model is installed. The tool refuses model-written code: it only runs a whitelisted arithmetic and date walker.</p>
+      </div>
+    </section>
+
+    <section class="step result" id="route-result">
+      <h3><span class="step-n">4</span>Result</h3>
+      <div class="result-grid">
+        <div>
+          <p class="big">1/4 <small>of the cost</small></p>
+          <p class="big-line">On the 500 held-out questions, NeuroRoute matched a fixed heavy pipeline and spent about a quarter of the money.</p>
+          <ul class="ticks">
+            <li>A separate live slice of <strong>42</strong> held-out questions scored 97.6% against 95.2% for the heavy pipeline, at 35% of the cost and 55% of the median latency.</li>
+            <li>That slice is small, so the accuracy interval is wide: about −4.8 to +11.9 points.</li>
+            <li>The simulated study and the live slice are written up separately. They are not one number.</li>
+            <li><strong>Limit:</strong> the price gap between the model tiers is what creates the saving. When the large model is almost as cheap as the medium one, the saving disappears.</li>
+          </ul>
+          <p class="tech">Technical: live cost 35% of the heavy pipeline (interval 19% to 53%). Tail latency is not better, because escalations land in the tail.</p>
+        </div>
+        <figure class="zoom" data-caption="Held-out cost against the fixed heavy pipeline. Accuracy matched. Spend was about a quarter.">
+          <img src="assets/img/route-cost.svg" alt="Cost comparison, heavy pipeline versus NeuroRoute" loading="lazy">
+          <figcaption>Fig. 1 · Held-out cost, same accuracy.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <p class="links">
+      <a href="https://github.com/Venkatesh1410/Neuroroute" target="_blank" rel="noopener">Code on GitHub →</a>
+      <a href="https://youtu.be/RpKueBiyBvw" target="_blank" rel="noopener">Demo video →</a>
+      <a href="https://github.com/Venkatesh1410/Neuroroute/blob/main/docs/NeuroRoute_SNH26_Deck.pptx" target="_blank" rel="noopener">Slides →</a>
+    </p>
+  </div>
+</article>
+
+<article class="project alt" id="steel">
+  <div class="wrap">
+    <p class="kicker">Project 2 · Computer vision · May–Jun 2026</p>
+    <h2>A defect score that has to point at the defect</h2>
+    <p class="standfirst">Fine-tuned ImageNet ResNet18 for 10 epochs on the NEU surface-defect set: 1,440 training images, 360 validation images, 6 classes. The accuracy is high. The extra check is whether the heatmap lands on the defect, and whether a bad upload is turned away.</p>
+
+    <dl class="facts">
+      <div><dt>Set</dt><dd>1,440 train, 360 validation, 6 classes</dd></div>
+      <div><dt>Model</dt><dd>ResNet18, ImageNet weights, 10 epochs</dd></div>
+      <div><dt>Validation</dt><dd>98.61% accuracy, 98.60% macro F1</dd></div>
+      <div><dt>Tools</dt><dd>Python, PyTorch, OpenCV, Grad-CAM, Streamlit</dd></div>
+    </dl>
+
+    <div class="pair">
+      <figure class="zoom" data-caption="The SteelVision screen: the image, the class, and the confidence.">
+        <img src="assets/img/Predictions.png" alt="Prediction screen for a steel surface defect" loading="lazy">
+        <figcaption>Class and confidence</figcaption>
+      </figure>
+      <figure class="zoom" data-caption="Grad-CAM on a defect image. The bright region is where the model looked.">
+        <img src="assets/img/Gradcam.png" alt="Grad-CAM heatmap on a steel defect" loading="lazy">
+        <figcaption>Where the model looked</figcaption>
+      </figure>
+    </div>
+    <p class="note">The heatmap is part of the check. A high accuracy with the highlight on the background does not count.</p>
+
+    <section class="step">
+      <h3><span class="step-n">1</span>Train, then leave the validation set alone</h3>
+      <div class="step-body">
+        <p>ImageNet ResNet18, 10 epochs, on the NEU surface-defect set. The training notebook is public. Validation accuracy was 98.61%, macro F1 98.60%.</p>
+      </div>
+      <figure class="wide zoom" data-caption="Training curves from the public notebook.">
+        <img src="assets/img/Training_Curves.png" alt="Training and validation curves" loading="lazy">
+        <figcaption>Fig. 2 · Training curves.</figcaption>
+      </figure>
+    </section>
+
+    <section class="step">
+      <h3><span class="step-n">2</span>The check the accuracy number does not cover</h3>
+      <div class="compare">
+        <div class="cmp bad">
+          <p class="cmp-label">Accuracy alone</p>
+          <p class="cmp-text">98.61% can still be a model looking at the border, the lighting, or the file name. The class is right and the reason is wrong.</p>
+          <p class="cmp-score"><b>98.61%</b> is not the whole test</p>
+        </div>
+        <div class="cmp good">
+          <p class="cmp-label">Two extra checks</p>
+          <p class="cmp-text">Grad-CAM has to light the defect region. An invalid image is rejected instead of being forced into a class.</p>
+          <p class="cmp-score"><b>Show</b> the region</p>
+        </div>
+      </div>
+      <figure class="wide zoom" data-caption="Confusion matrix on the six defect classes.">
+        <img src="assets/img/Confusion_matrix.png" alt="Confusion matrix for six steel defect classes" loading="lazy">
+        <figcaption>Fig. 3 · Validation confusion matrix.</figcaption>
+      </figure>
+    </section>
+
+    <section class="step">
+      <h3><span class="step-n">3</span>What the screen shows</h3>
+      <ol class="flow three">
+        <li><figure class="zoom" data-caption="The SteelVision homepage."><img src="assets/img/Homepage.png" alt="SteelVision homepage" loading="lazy"></figure><b>Upload</b><span>One defect image</span></li>
+        <li><figure class="zoom" data-caption="Class, confidence, and the Grad-CAM overlay."><img src="assets/img/Gradcam.png" alt="Grad-CAM overlay" loading="lazy"></figure><b>Class and heatmap</b><span>The region has to be the defect</span></li>
+        <li><figure class="zoom" data-caption="A short inspection report the screen can download."><img src="assets/img/Report.png" alt="Inspection report" loading="lazy"></figure><b>A short report</b><span>Class, confidence, recommendation</span></li>
+      </ol>
+    </section>
+
+    <section class="step result" id="steel-result">
+      <h3><span class="step-n">4</span>Result</h3>
+      <div class="result-grid">
+        <div>
+          <p class="big">98.61% <small>validation</small></p>
+          <p class="big-line">Validation accuracy on 360 images. Macro F1 on the same cut was 98.60%.</p>
+          <ul class="ticks">
+            <li>Six classes, 10 epochs, public training notebook.</li>
+            <li>Grad-CAM is required to light the defect, not only to decorate the slide.</li>
+            <li>An invalid upload is rejected.</li>
+            <li><strong>Limit:</strong> one public defect set, not a factory line.</li>
+          </ul>
+        </div>
+        <figure class="zoom" data-caption="Prediction dashboard: image, predicted class, and confidence.">
+          <img src="assets/img/Predictions.png" alt="SteelVision prediction dashboard" loading="lazy">
+          <figcaption>Fig. 4 · The review screen.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <p class="links">
+      <a href="https://github.com/Venkatesh1410/SteelVision-AI" target="_blank" rel="noopener">Code and notebook on GitHub →</a>
+    </p>
+  </div>
+</article>
+
+<article class="project" id="tissue">
+  <div class="wrap">
+    <p class="kicker">Project 3 · With AIIMS Patna · Feb 2026–present</p>
+    <h2>Reading a surgical specimen from a photograph taken the same way every time</h2>
+    <p class="standfirst">With Dr. Abhishek Raj (IIT Patna) and Dr. Shreekanth Bharti (AIIMS Patna). Pale tumour, fat, and scar tissue can look alike. The first outline method marked fat as tumour. Patches of texture did better. Patent in preparation.</p>
+
+    <dl class="facts">
+      <div><dt>Supervisors</dt><dd>Dr. Abhishek Raj (IIT Patna), Dr. Shreekanth Bharti (AIIMS Patna)</dd></div>
+      <div><dt>Status</dt><dd>Pilot complete, patent in preparation</dd></div>
+      <div><dt>Pilot</dt><dd>Five specimen photographs, about 77 patches</dd></div>
+      <div><dt>Tools</dt><dd>Python, OpenCV, scikit-learn, GrabCut</dd></div>
+    </dl>
+
+    <div class="specimens">
+      <figure class="zoom" data-caption="Non-cancerous specimen, background removed."><img src="assets/img/spec_benign.jpg" alt="Non-cancerous specimen" loading="lazy"><figcaption>Non-cancerous</figcaption></figure>
+      <figure class="zoom" data-caption="Phyllodes tumour, background removed."><img src="assets/img/spec_phyllodes.jpg" alt="Phyllodes tumour" loading="lazy"><figcaption>Phyllodes</figcaption></figure>
+      <figure class="zoom" data-caption="Malignant specimen, background removed."><img src="assets/img/spec_malig1.jpg" alt="Malignant specimen" loading="lazy"><figcaption>Malignant</figcaption></figure>
+      <figure class="zoom" data-caption="Malignant specimen, background removed."><img src="assets/img/spec_malig2.jpg" alt="Malignant specimen" loading="lazy"><figcaption>Malignant</figcaption></figure>
+      <figure class="zoom" data-caption="Malignant specimen, background removed."><img src="assets/img/spec_malig3.jpg" alt="Malignant specimen" loading="lazy"><figcaption>Malignant</figcaption></figure>
+    </div>
+    <p class="note">The five pilot specimens.</p>
+
+    <section class="step">
+      <h3><span class="step-n">1</span>The same light, every photograph</h3>
+      <div class="chamber">
+        <div class="step-body">
+          <p>The same tissue under another lamp shifted the measurements by 8–15%. A model trained on photos like that learns the lamp.</p>
+          <p>So the chamber keeps the light, the camera, and the distance fixed.</p>
+          <ul class="spec">
+            <li><b>35 cm</b> cube</li>
+            <li><b>16</b> fixed LEDs</li>
+            <li><b>32 cm</b> camera height, locked</li>
+            <li><b>1024 × 1024</b> images</li>
+          </ul>
+        </div>
+        <div class="chamber-photos">
+          <figure class="zoom c-main" data-caption="The imaging chamber. The camera looks down through the lid."><img src="assets/img/chamber_front.jpg" alt="Imaging chamber, front" loading="lazy"></figure>
+          <figure class="zoom" data-caption="Side view. The specimen drawer slides out below the light box."><img src="assets/img/chamber_side.jpg" alt="Imaging chamber, side" loading="lazy"></figure>
+          <figure class="zoom" data-caption="The tray inside the drawer."><img src="assets/img/chamber_tray.jpg" alt="Specimen tray" loading="lazy"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="step">
+      <h3><span class="step-n">2</span>Outlining the tumour by colour failed</h3>
+      <div class="step-body">
+        <p>Direct segmentation marked fat and fibrous tissue as tumour. Pale tumour and yellow fat look the same to a colour filter. That outline was dropped.</p>
+      </div>
+      <figure class="wide zoom" data-caption="The colour outline, and where fat was marked as tumour.">
+        <img src="assets/img/tissue_failed.jpg" alt="Colour segmentation marking fat as tumour" loading="lazy">
+        <figcaption>Fig. 5 · Where the outline went wrong.</figcaption>
+      </figure>
+    </section>
+
+    <section class="step">
+      <h3><span class="step-n">3</span>Small patches instead of one outline</h3>
+      <div class="step-body">
+        <p>Each photo is isolated with GrabCut and split into about 77 overlapping patches. A patch is described by texture and colour. Random forest and SVM label it.</p>
+      </div>
+      <ol class="flow three">
+        <li><figure class="zoom" data-caption="Background removed with GrabCut."><img src="assets/img/tissue_bg.jpg" alt="Background removed" loading="lazy"></figure><b>Lift the specimen</b><span>GrabCut</span></li>
+        <li><figure class="zoom" data-caption="About 77 overlapping patches."><img src="assets/img/tissue_patches.jpg" alt="Overlapping patches" loading="lazy"></figure><b>About 77 squares</b><span>Overlapping</span></li>
+        <li><figure class="zoom" data-caption="Which measurements mattered most."><img src="assets/img/tissue_features.jpg" alt="Feature ranking" loading="lazy"></figure><b>Texture and colour</b><span>GLCM, local binary patterns, HSV/LAB</span></li>
+      </ol>
+    </section>
+
+    <section class="step result">
+      <h3><span class="step-n">4</span>Pilot result</h3>
+      <div class="result-grid">
+        <div>
+          <p class="big">46 <small>of 46</small></p>
+          <p class="big-line">cancer patches flagged. None missed.</p>
+          <ul class="ticks">
+            <li>On 77 patches: 46 true positives, 25 true negatives, 6 false positives, 0 false negatives (92%).</li>
+            <li>Five specimen photographs. This is a pilot, not a clinical trial.</li>
+            <li>Code and weights stay private while the patent is prepared.</li>
+          </ul>
+        </div>
+        <figure class="zoom" data-caption="Confusion matrix on 77 patches. No cancer patch was missed.">
+          <img src="assets/img/tissue_confusion.jpg" alt="Confusion matrix: 46 cancer patches found, none missed" loading="lazy">
+          <figcaption>Fig. 6 · Every patch, true label against prediction.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <p class="links">
+      <a href="https://github.com/Venkatesh1410/AI-Tissue-Image-Analysis" target="_blank" rel="noopener">Project on GitHub →</a>
+      <a href="https://github.com/Venkatesh1410/AI-Tissue-Image-Analysis/blob/main/docs/imaging_chamber.md" target="_blank" rel="noopener">How the chamber works →</a>
+    </p>
+  </div>
+</article>
+
+<section class="background" id="background">
+  <div class="wrap bg-grid">
+    <div>
+      <h2 class="section-title">Experience</h2>
+      <div class="entry">
+        <p class="entry-head"><b>AI Engineer Intern</b>, Aeonix Research &amp; Innovations LLP <span>Kolkata · May–Jul 2026</span></p>
+        <p>Prototyped an offline wake-word detector on an NVIDIA Jetson with few-shot keyword spotting, so detection ran on the device with no network call. Built the speech path in Python: microphone streaming, Silero voice-activity detection, preprocessing, and embedding-based phrase matching. A failure was isolated to one of those stages before the next change.</p>
+      </div>
+      <div class="entry">
+        <p class="entry-head"><b>Research</b>, IIT Patna <span>Patna · Feb 2026–present</span></p>
+        <p>Gross breast-tissue photographs with Dr. Abhishek Raj and Dr. Shreekanth Bharti (AIIMS Patna). The specimen project above is that work.</p>
+      </div>
+    </div>
+    <div>
+      <h2 class="section-title">Education</h2>
+      <div class="entry">
+        <p class="entry-head"><b>B.Tech, Mechanical Engineering</b> <span>2023–2027</span></p>
+        <p>Indian Institute of Technology Patna</p>
+      </div>
+      <h2 class="section-title">Skills</h2>
+      <ul class="skills">
+        <li><b>Evaluation</b> Held-out splits, baselines, accuracy, macro F1, confusion counts, latency, cost, abstention</li>
+        <li><b>Models</b> PyTorch, ResNet, LLM APIs, faster-Whisper, Silero VAD, scikit-learn, OpenCV</li>
+        <li><b>Computer vision</b> Image classification, Grad-CAM, GrabCut, patch features, invalid-image rejection</li>
+        <li><b>Engineering</b> Python, pandas, NumPy, FastAPI, SQLite, Git, NVIDIA Jetson</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Hiring for AI engineering or computer vision?</h2>
+    <p>I can walk through the locked test, the defect heatmap, or the specimen chamber.</p>
+    <p class="contact-mail"><a href="mailto:venkateshmishra1410@gmail.com">venkateshmishra1410@gmail.com</a></p>
+    <div class="actions">
+      <a class="btn primary" href="assets/Venkatesh_AI_Resume.pdf" target="_blank" rel="noopener">Download résumé (PDF)</a>
+      <a class="btn" href="https://www.linkedin.com/in/venkatesh-mishra-399317288" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/Venkatesh1410" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot wrap">
+  <p>Venkatesh Mishra · IIT Patna</p>
+  <a href="#intro">Back to top ↑</a>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged figure" hidden>
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">Close ×</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous figure">←</button>
+  <figure class="lb-fig">
+    <img id="lbImg" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next figure">→</button>
+</div>
+
+<script src="assets/main.js"></script>
+</body>
+</html>
